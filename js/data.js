@@ -1,7 +1,7 @@
 "use strict";
 
 const CATS = [
-  { id: "hussein", name: "كتب حسين أيمن محمد" },
+  { id: "hussein", name: "مؤلفاتي" },
   { id: "tazkiya", name: "تزكية ورقائق" },
   { id: "quran", name: "قرآن وتفسير" },
   { id: "sira", name: "سيرة وشمائل" },
