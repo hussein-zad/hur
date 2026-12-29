@@ -138,3 +138,8 @@ body.home .cover{display:block}
 body.home header.top{display:none}
 
 .cover-lead{margin:16px 16px 6px;font-size:clamp(17px,4.6vw,21px);line-height:1.95;color:#12332c;text-align:center;font-weight:600}
+
+.bio-home{margin:14px 14px 0;padding:16px 18px;border-radius:16px;background:rgba(18,51,44,.06);border:1px solid rgba(18,51,44,.14);text-align:right}
+.bio-home p{margin:0 0 10px;font-size:clamp(17px,4.5vw,20px);line-height:1.95;color:#12332c}
+.bio-home p:last-child{margin:0}
+.bio-home b{color:#0b3a35}
