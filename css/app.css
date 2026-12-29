@@ -143,3 +143,7 @@ body.home header.top{display:none}
 .bio-home p{margin:0 0 10px;font-size:clamp(17px,4.5vw,20px);line-height:1.95;color:#12332c}
 .bio-home p:last-child{margin:0}
 .bio-home b{color:#0b3a35}
+
+/* home banner: show the whole cover, no crop */
+body > .cover{padding:0;min-height:0;display:block;background:none;margin:0}
+body > .cover img{display:block;width:100%;height:auto;border-radius:0}
