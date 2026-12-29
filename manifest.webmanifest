@@ -1,0 +1,13 @@
+{
+  "name": "مكتبة حور",
+  "short_name": "مكتبة الكلمة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#0d3b34",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
