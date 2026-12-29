@@ -17,7 +17,6 @@ const CATS = [
   { id: "zad-lib", name: "مكتبة زاد الإسلامية" },
   { id: "anis-lib", name: "مكتبة أنيس" },
   { id: "baqara-lib", name: "سورة البقرة" },
-  { id: "mohadarat-lib", name: "محاضراتي" }
 ];
 
 const BOOKS = [
