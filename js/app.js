@@ -148,8 +148,9 @@ function openBook(id) {
   if (!b.noAudio) {
   html += '<div class="section"><h2>الملخص الصوتي</h2>';
   if (A(b.id).audio) {
-    html += '<audio controls preload="none" src="' + A(b.id).audio + '"></audio>';
-    html += '<button class="btn gold" data-dl="' + A(b.id).audio + '|' + esc(b.id + '-audio.mp3') + '">حمّل الصوت mp3</button>';
+    html += '<audio id="bookaudio" controls preload="none" src="' + A(b.id).audio + '"></audio>';
+    html += '<button class="btn gold" data-play="1">استمع للكتاب</button>';
+    html += '<button class="btn" data-dl="' + A(b.id).audio + '|' + esc(b.id + '-audio.mp3') + '">حمّل الكتاب صوتيًا mp3</button>';
   } else {
     html += '<div class="note">التسجيل الصوتي بيتسجل بصوت دكتور جامعي بالعامية المصرية، وهيتضاف هنا أول ما يخلص.</div>';
   }
@@ -162,7 +163,8 @@ function openBook(id) {
   /* pdf + infographic */
   html += '<div class="section"><h2>الملخص PDF والإنفوجرافيك</h2>';
   if (A(b.id).pdf) {
-    html += '<button class="btn" data-dl="' + A(b.id).pdf + '|' + esc(b.id + '-summary.pdf') + '">حمّل ملخص الكتاب PDF</button>';
+    html += '<button class="btn gold" data-open="' + A(b.id).pdf + '">اقرأ الملخص PDF</button>';
+    html += '<button class="btn" data-dl="' + A(b.id).pdf + '|' + esc(b.id + '-summary.pdf') + '">حمّل الملخص PDF</button>';
   } else {
     html += '<div class="note">ملف PDF للملخص بيتجهز.</div>';
   }
@@ -175,8 +177,10 @@ function openBook(id) {
   /* original book */
   html += '<div class="section"><h2>الكتاب الأصلي</h2>';
   if (A(b.id).book) {
+    html += '<button class="btn gold" data-open="' + A(b.id).book + '">اقرأ الكتاب كامل</button>';
     html += '<button class="btn" data-dl="' + A(b.id).book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
   } else if (A(b.id).bookUrl) {
+    html += '<button class="btn gold" data-url-view="' + A(b.id).bookUrl + '">اقرأ الكتاب كامل</button>';
     html += '<button class="btn" data-url="' + A(b.id).bookUrl + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
     html += '<div class="note">الملف كبير، فبيتحمّل مرة واحدة من الموقع ويتحفظ في التنزيلات، وبعدها يفتح من غير نت.</div>';
   } else {
@@ -186,6 +190,29 @@ function openBook(id) {
 
   $("#app").innerHTML = html;
   $("#back").addEventListener("click", function () { try { history.replaceState(null, "", "#"); } catch (e) {} renderHome(); });
+  var playBtn = document.querySelector("[data-play]");
+  if (playBtn) playBtn.addEventListener("click", function () {
+    var au = document.getElementById("bookaudio");
+    if (!au) return;
+    if (au.paused) { au.play(); this.textContent = "إيقاف الصوت"; }
+    else { au.pause(); this.textContent = "استمع للكتاب"; }
+  });
+  var openers = document.querySelectorAll("[data-open]");
+  for (var q = 0; q < openers.length; q++) {
+    openers[q].addEventListener("click", function () {
+      var p = this.getAttribute("data-open");
+      if (window.AndroidSave && window.AndroidSave.open) {
+        try { window.AndroidSave.open(p); return; } catch (e) {}
+      }
+      window.open(p, "_blank");
+    });
+  }
+  var viewers = document.querySelectorAll("[data-url-view]");
+  for (var v = 0; v < viewers.length; v++) {
+    viewers[v].addEventListener("click", function () {
+      window.open(this.getAttribute("data-url-view"), "_blank");
+    });
+  }
   var urls = document.querySelectorAll("[data-url]");
   for (var w = 0; w < urls.length; w++) {
     urls[w].addEventListener("click", function () {

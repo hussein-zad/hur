@@ -34,12 +34,23 @@
 <footer class="foot">
   <div>مكتبة حور — القراءة حياة</div>
   <div class="foot-small">كل الملخصات والصوت والإنفوجرافيك من إعداد أ. حسين أيمن محمد — أخصائي نفسي إكلينيكي</div>
+  <div class="foot-small"><a id="crosslink" href="https://github.com/hussein-zad/alkalima/releases/download/v2.0/alkalima-public.apk">حمّل مكتبة الكلمة الشاملة</a></div>
   <div class="foot-small" id="appver">الإصدار ١.٠</div>
+</footer>
 </footer>
 
 <script src="js/data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/app.js"></script>
+<script>
+(function(){
+  var cl=document.getElementById("crosslink");
+  if(!cl) return;
+  cl.addEventListener("click",function(ev){
+    if(window.AndroidSave&&window.AndroidSave.openLink){ev.preventDefault();try{window.AndroidSave.openLink(this.href);}catch(e){}}
+  });
+})();
+</script>
 </body>
 </html>
